@@ -602,3 +602,41 @@ Result: 5/5 records checked. Two metadata quality issues identified for follow-u
 - Docker Compose includes the worker service.
 - Local job 1 requested 1,124 items; last observed: 38 done, 2 running, 1,084 queued.
 - Kill-test recovery counts and production endpoint checks still require verification.
+
+### Day 10 - Verified local ingestion evidence
+
+- Job 1: 1,124/1,124 done; 1,118 completed on attempt 1 and 6 on attempt 2.
+- Job 1: 1,124 distinct stored documents matched by SHA-256; 0 unmatched.
+- Job 2: 20/20 done on attempt 1; 20 distinct documents matched; 0 unmatched.
+- Job 3: staged 19 queued items and 1 running item to simulate interruption.
+- After worker startup, job 3 reached 20/20 done: 19 on attempt 1 and 1 on attempt 2.
+- Job 3: 20 distinct documents matched; 0 unmatched.
+- Total documents after tests: 1,144 with 1,144 distinct IDs.
+- Limitation: job 3 demonstrates simulated startup recovery, not a real worker crash during processing.
+- Production endpoint checks and automated test coverage remain to be verified.
+
+### Day 10 — Ingestion report and test evidence
+
+- Integration tests: 16 passed, 1 non-blocking optional PySocks warning.
+- Ruff lint and formatting checks passed.
+- Generated docs/INGEST_REPORT.md from the local Docker PostgreSQL database.
+- Documents: 1,144; distinct external IDs: 1,144.
+- All three ingestion jobs completed with all items marked done.
+- Dead-letter failures: 0.
+- Remaining: controlled real worker crash test and production endpoint verification.
+
+### Day 10 — Job 4 worker downtime recovery
+
+- Created a controlled 20-record ingestion job using a separate test manifest.
+- Stopped the worker before submitting the job.
+- Verified 20 queued items with zero attempts while the worker was offline.
+- Restarted the worker and verified 20 done, 0 failed, and 1 attempt per item.
+- All documents already existed, so this tested queued-job recovery and deduplication, not a crash during active PDF parsing.
+
+### Day 10 — Production verification
+
+- Render version: 7ae55bab3b1a45db04a7f1d8134ff276a6a86db8
+- GET /health: status ok, app precedentpal, environment production
+- GET /ready: ready
+- GET /v1/documents?limit=1: HTTP 200, total 1144 documents
+- Sample document returned: Justice K.S. Puttaswamy (Retd.) v. Union of India

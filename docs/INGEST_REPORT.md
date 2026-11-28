@@ -1,5 +1,21 @@
-# Ingestion report
+# Ingestion Report
 
-1. Queue: Redis worker and durable ingestion job tables implemented.
-2. Local verification: Job 1 accepted 1,124 items; processing observed.
-3. Production verification: Pending deployment, endpoint checks and kill-test evidence.
+## Documents
+
+- Documents: 1144
+- Distinct external IDs: 1144
+
+## Jobs
+
+| Job | Requested | Status | Items | Attempts |
+|---:|---:|---|---:|---:|
+| 1 | 1124 | done | 1124 | 1130 |
+| 2 | 20 | done | 20 | 20 |
+| 3 | 20 | done | 20 | 21 |
+| 4 | 20 | done | 20 | 20 |
+
+## Dead-letter failures
+
+| Reason | Files |
+|---|---:|
+| None | 0 |
