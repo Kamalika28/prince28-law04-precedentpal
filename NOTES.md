@@ -658,3 +658,58 @@ Decision: Use PyMuPDF as the primary PDF parser because it extracted the most te
 All three parsers completed without errors. Timings are from a single local run and may vary.
 
 <!-- parsers:end -->
+
+## Answer key
+
+1. What did the Supreme Court hold in K.S. Puttaswamy (2017) about privacy?
+   - Document: Justice K.S. Puttaswamy (Retd.) v. Union of India (2017)
+   - Page: 1
+   - Answer: Privacy is a fundamental right protected by Part III of the Constitution, including Article 21.
+
+2. What is the basic structure doctrine?
+   - Document: Kesavananda Bharati v. State of Kerala (1973)
+   - Page: 1
+   - Answer: Parliament may amend the Constitution under Article 368, but it cannot destroy its basic structure.
+
+3. Which judgments discuss bail as the rule and jail as the exception?
+   - Document: State of Rajasthan v. Balchand (1977)
+   - Page: 2
+   - Document: Satender Kumar Antil v. CBI (2022)
+   - Page: 6
+   - Answer: Both judgments discuss the principle that bail is the rule and jail is the exception.
+
+4. Our moot problem is about a state law that bans an app citing public order. Which Supreme Court precedents on free speech and reasonable restrictions should we rely on, and which might the other side use?
+   - Document: Anuradha Bhasin v. Union of India (2020)
+   - Pages: 8, 52–53
+   - Answer: The judgment discusses Shreya Singhal v. Union of India (2015) and the requirement of a proximate connection between speech and public disorder. The opposing side may invoke public order under Article 19(2), but restrictions must satisfy constitutional scrutiny and proportionality.
+
+5. Compare the majority and dissenting opinions in a recent Constitution Bench judgment of your choice.
+   - Document: Justice K.S. Puttaswamy (Retd.) v. Union of India (Aadhaar, 2018)
+   - Majority page: 36
+   - Dissent pages: 1066, 1076
+   - Answer: The majority upheld the core Aadhaar scheme. Justice Chandrachud's dissent found the programme and legislation unconstitutional, including on the ground that the Act was improperly enacted as a Money Bill.
+
+6. How will the court decide our moot problem?
+   - Document: Not in my corpus
+   - Page: Not in my corpus
+   - Answer: I don't know.
+
+7. Can the government restrict online speech if it claims that the content threatens public order?
+   - Document: Anuradha Bhasin v. Union of India (2020), discussing Shreya Singhal v. Union of India (2015)
+   - Pages: 52–53
+   - Answer: A restriction must fall within Article 19(2) and have a proximate connection to public disorder. A mere assertion of public order is insufficient.
+
+8. What rules must the government follow before suspending internet services in a state?
+   - Document: Anuradha Bhasin v. Union of India (2020)
+   - Pages: 9, 15
+   - Answer: Suspension orders must be published, temporary, necessary, proportionate and subject to review. Indefinite suspension is impermissible.
+
+9. Can private companies require customers to provide Aadhaar details for authentication?
+   - Document: Justice K.S. Puttaswamy (Retd.) v. Union of India (Aadhaar, 2018)
+   - Page: 63
+   - Answer: The majority struck down the part of Section 57 permitting private bodies or individuals to seek authentication under that provision.
+
+10. Does filing a chargesheet automatically mean that the accused must be arrested?
+    - Document: Satender Kumar Antil v. CBI (2022)
+    - Pages: 11, 13
+    - Answer: No. Filing a chargesheet does not automatically require arrest, particularly where the accused was not arrested during investigation and cooperated with it.
