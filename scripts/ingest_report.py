@@ -48,6 +48,8 @@ async def generate_report() -> str:
             ).all()
 
         lines = [
+            "<!-- generated:start -->",
+            "",
             "# Ingestion Report",
             "",
             "## Documents",
@@ -81,6 +83,8 @@ async def generate_report() -> str:
 
         if not failures:
             lines.append("| None | 0 |")
+
+        lines.extend(["", "<!-- generated:end -->"])
 
         return "\n".join(lines) + "\n"
     finally:

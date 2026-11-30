@@ -596,14 +596,14 @@ Five extracted records were checked against published Supreme Court judgment tex
 
 Result: 5/5 records checked. Two metadata quality issues identified for follow-up. Production API verified with 1,144 documents and 45 extracted judgments.
 
-### Day 10 � Durable ingestion queue
+### Day 10 · Durable ingestion queue
 
 - Redis worker, ingestion job API and database migration implemented.
 - Docker Compose includes the worker service.
 - Local job 1 requested 1,124 items; last observed: 38 done, 2 running, 1,084 queued.
 - Kill-test recovery counts and production endpoint checks still require verification.
 
-### Day 10 - Verified local ingestion evidence
+### Day 10 · Durable ingestion queue
 
 - Job 1: 1,124/1,124 done; 1,118 completed on attempt 1 and 6 on attempt 2.
 - Job 1: 1,124 distinct stored documents matched by SHA-256; 0 unmatched.
@@ -615,7 +615,7 @@ Result: 5/5 records checked. Two metadata quality issues identified for follow-u
 - Limitation: job 3 demonstrates simulated startup recovery, not a real worker crash during processing.
 - Production endpoint checks and automated test coverage remain to be verified.
 
-### Day 10 — Ingestion report and test evidence
+### Day 10 · Durable ingestion queue
 
 - Integration tests: 16 passed, 1 non-blocking optional PySocks warning.
 - Ruff lint and formatting checks passed.
@@ -625,7 +625,7 @@ Result: 5/5 records checked. Two metadata quality issues identified for follow-u
 - Dead-letter failures: 0.
 - Remaining: controlled real worker crash test and production endpoint verification.
 
-### Day 10 — Job 4 worker downtime recovery
+### Day 10 · Durable ingestion queue
 
 - Created a controlled 20-record ingestion job using a separate test manifest.
 - Stopped the worker before submitting the job.
@@ -633,10 +633,28 @@ Result: 5/5 records checked. Two metadata quality issues identified for follow-u
 - Restarted the worker and verified 20 done, 0 failed, and 1 attempt per item.
 - All documents already existed, so this tested queued-job recovery and deduplication, not a crash during active PDF parsing.
 
-### Day 10 — Production verification
+### Day 10 · Durable ingestion queue
 
 - Render version: 7ae55bab3b1a45db04a7f1d8134ff276a6a86db8
 - GET /health: status ok, app precedentpal, environment production
 - GET /ready: ready
 - GET /v1/documents?limit=1: HTTP 200, total 1144 documents
 - Sample document returned: Justice K.S. Puttaswamy (Retd.) v. Union of India
+
+### D07 · Parser comparison
+
+<!-- parsers:start -->
+
+Compared 5 judgment PDFs (143 pages) using three parsers.
+
+| Parser | PDFs | Pages | Characters | Total time (s) | Avg time/PDF (s) |
+|---|---:|---:|---:|---:|---:|
+| PyMuPDF | 5 | 143 | 361050 | 0.913 | 0.183 |
+| pypdf | 5 | 143 | 360417 | 14.034 | 2.807 |
+| Trafilatura | 5 | 143 | 355048 | 0.631 | 0.126 |
+
+Decision: Use PyMuPDF as the primary PDF parser because it extracted the most text overall in this sample and was substantially faster than pypdf. Keep pypdf as a fallback. Trafilatura is useful for HTML extraction, but its PDF comparison here uses an HTML conversion and produced less text.
+
+All three parsers completed without errors. Timings are from a single local run and may vary.
+
+<!-- parsers:end -->
