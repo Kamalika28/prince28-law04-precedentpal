@@ -64,7 +64,7 @@ services:
 
   worker:
     build: .
-    command: ["arq", "precedentpal.worker.WorkerSettings"]
+    command: ["arq", "precedentpal.workers.ingest.WorkerSettings"]
     environment: *app-env
     volumes:
       - ./data:/app/data:ro

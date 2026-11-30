@@ -1,3 +1,5 @@
+<!-- generated:start -->
+
 # Ingestion Report
 
 ## Documents
@@ -19,3 +21,5 @@
 | Reason | Files |
 |---|---:|
 | None | 0 |
+
+<!-- generated:end -->

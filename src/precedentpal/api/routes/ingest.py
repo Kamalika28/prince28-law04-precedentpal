@@ -3,10 +3,10 @@ import secrets
 from arq import create_pool
 from arq.connections import RedisSettings
 from fastapi import APIRouter, HTTPException, Request, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from precedentpal.api.deps import SettingsDep
-from precedentpal.db.models import IngestItem, IngestJob
+from precedentpal.db.models import IngestItem, IngestJob, ParseFailure
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
 
@@ -14,7 +14,10 @@ router = APIRouter(prefix="/ingest", tags=["ingest"])
 def require_admin(request: Request, settings: SettingsDep) -> None:
     token = request.headers.get("X-Admin-Token", "")
     if not settings.admin_token or not secrets.compare_digest(token, settings.admin_token):
-        raise HTTPException(status_code=403, detail="Invalid admin token")
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid admin token",
+        )
 
 
 @router.post("", status_code=status.HTTP_202_ACCEPTED)
@@ -42,6 +45,13 @@ async def create_ingest_job(request: Request, settings: SettingsDep) -> dict:
         await redis.aclose()
 
     return {"job_id": job_id, "requested": len(item_ids)}
+
+
+@router.get("/dead-letter")
+async def dead_letter(request: Request) -> dict:
+    async with request.app.state.sessionmaker() as session:
+        count = await session.scalar(select(func.count(ParseFailure.id)))
+        return {"count": count or 0}
 
 
 @router.get("/{job_id}")

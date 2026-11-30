@@ -4,7 +4,7 @@ import pytest
 
 from precedentpal.db.models import IngestItem, IngestJob
 from precedentpal.db.session import make_engine, make_sessionmaker
-from precedentpal.worker import process_ingest_item
+from precedentpal.workers.ingest import process_ingest_item
 
 
 @pytest.mark.asyncio
@@ -52,7 +52,7 @@ async def test_startup_recovers_only_unfinished_items(database_url, monkeypatch)
     from unittest.mock import AsyncMock
 
     from precedentpal.config import get_settings
-    from precedentpal.worker import shutdown, startup
+    from precedentpal.workers.ingest import shutdown, startup
 
     monkeypatch.setenv("APP_ENV", "ci")
     monkeypatch.setenv("DATABASE_URL", database_url)
@@ -108,8 +108,8 @@ async def test_startup_recovers_only_unfinished_items(database_url, monkeypatch)
 async def test_worker_retries_then_fails_at_max_attempts(database_url, monkeypatch):
     from arq import Retry
 
-    from precedentpal import worker
     from precedentpal.config import get_settings
+    from precedentpal.workers import ingest as worker
 
     monkeypatch.setenv("APP_ENV", "ci")
     monkeypatch.setenv("DATABASE_URL", database_url)
@@ -168,10 +168,10 @@ async def test_worker_retries_then_fails_at_max_attempts(database_url, monkeypat
 async def test_worker_records_parse_failure(database_url, monkeypatch):
     from sqlalchemy import select
 
-    from precedentpal import worker
     from precedentpal.config import get_settings
     from precedentpal.db.models import ParseFailure
     from precedentpal.ingest.parse import ParseError
+    from precedentpal.workers import ingest as worker
 
     monkeypatch.setenv("APP_ENV", "ci")
     monkeypatch.setenv("DATABASE_URL", database_url)
