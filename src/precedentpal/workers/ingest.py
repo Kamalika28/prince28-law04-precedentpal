@@ -203,7 +203,7 @@ async def ingest_document(ctx: dict, item_id: int) -> str:
 
 
 async def startup(ctx: dict) -> None:
-    settings = get_settings()
+    settings = ctx.get("settings") or get_settings()
     engine = make_engine(settings)
     sessions = make_sessionmaker(engine)
 
