@@ -713,3 +713,76 @@ All three parsers completed without errors. Timings are from a single local run 
     - Document: Satender Kumar Antil v. CBI (2022)
     - Pages: 11, 13
     - Answer: No. Filing a chargesheet does not automatically require arrest, particularly where the accused was not arrested during investigation and cooperated with it.
+
+## D11 · Chunking: two strategies
+
+<!-- chunks:start -->
+| | fixed | structure |
+|---|---|---|
+| Documents | 1,124 | 1,124 |
+| Chunks | 66,823 | 93,652 |
+| Parents (bigger context) | 0 | 20,211 |
+| Tokens in all chunks | 26,423,057 | 22,019,217 |
+| Smallest | 61 | 1 |
+| 10% are below | 397 | 46 |
+| Median | 399 | 260 |
+| 90% are below | 399 | 392 |
+| Largest | 400 | 1,136 |
+| Tiny (under 20 tokens) | 0 | 3,388 |
+| Over the limit | 0 | 4,068 |
+| Exact duplicates | 1 | 691 |
+| Document with most chunks | HIS HOLINESS KESAVANANDA BHARAT! (3%) | HIS HOLINESS KESAVANANDA BHARAT! (2%) |
+| of kind `code` | 0 | 96 |
+| of kind `list` | 0 | 6,337 |
+| of kind `table` | 0 | 173 |
+| of kind `text` | 66,823 | 87,046 |
+
+Chunk limit: 400 tokens. Histogram (tokens: chunks):
+
+```
+fixed
+       0-49                                0
+      50-99                                143
+    100-199                                318
+    200-299                                314
+    300-399 ############################## 66042
+    400-599                                6
+    600-999                                0
+      1000+                                0
+structure
+       0-49 #########                      10454
+      50-99 ##########                     11866
+    100-199 #############                  15303
+    200-299 ###############                16743
+    300-399 ############################## 34572
+    400-599 ####                           4573
+    600-999                                138
+      1000+                                3
+```
+<!-- chunks:end -->
+### D11 · My decision
+
+Spot checks (5 per strategy, seed 11). For each: could it answer a question on its own?
+
+| # | Strategy | Document, page | Tokens | Makes sense alone? | Problem |
+|---|---|---|---:|---|---|
+| 1 | structure | Jalkal Vibhag Nagar Nigam, p. 6 | 190 | Yes | Repeated page headers |
+| 2 | structure | Jalkal Vibhag Nagar Nigam, p. 36 | 229 | Partly | Quotation continues beyond chunk |
+| 3 | structure | Title not shown, p. 8 | 341 | Partly | Begins mid-sentence |
+| 4 | structure | In Re: Right to Privacy of Adolescents, p. 38 | 345 | Yes | Conclusion continues beyond chunk |
+| 5 | structure | Indian Council of World Affairs Act, 2001, p. 6 | 89 | Partly | Short fragment |
+| 6 | fixed | Government of NCT of Delhi v. Union of India, p. 5 | 399 | Partly | Begins mid-sentence |
+| 7 | fixed | S. Janaki Iyer v. Union of India, p. 1 | 399 | Yes | Ends mid-sentence |
+| 8 | fixed | Title not shown, p. 19 | 399 | Partly | Begins and ends mid-sentence |
+| 9 | fixed | Harbhajan Singh v. State of Haryana, p. 51 | 399 | Partly | Begins mid-sentence |
+| 10 | fixed | Justice K.S. Puttaswamy (Retd.) v. Union of India, p. 930 | 399 | Partly | Begins mid-sentence; surrounding context needed |
+
+The chunk that holds the answer to question 1 ("What did the Supreme Court hold in K.S. Puttaswamy (2017) about privacy?"): structure chunk [verify ID and page], fixed chunk [verify ID and page]. The sampled fixed chunk 180427, page 930, discusses privacy and metadata but does not by itself establish the complete holding. I would prefer a structure chunk containing the actual holding with its section and page citation intact.
+
+I chose the structure strategy because its median chunk size is 260 tokens versus 399 for fixed, and the spot checks show that section-aware chunks can preserve meaningful legal context. Structure produced 20,211 parent chunks for larger context, but 4,068 chunks exceeded the 400-token limit and need attention.
+
+Chunk size: 400 tokens, because it provides useful retrieval context while limiting the amount of text sent to the model. Oversized structural units need safe splitting.
+
+### One thing that went wrong today, and how I fixed it
+
+The structure strategy produced 4,068 chunks over the 400-token limit, with a maximum of 1,136 tokens. The problem was identified through the chunk statistics. The next step is to split oversized units while preserving headings, page citations and parent context, then rerun the measurements. The fix has not yet been verified.
